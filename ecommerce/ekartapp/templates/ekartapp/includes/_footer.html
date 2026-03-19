@@ -1,0 +1,73 @@
+<!-- Footer -->
+<footer class="bg-dark text-white py-5 mt-5">
+    <div class="container">
+        <div class="row">
+            <!-- About -->
+            <div class="col-md-3 mb-4">
+                <h5 class="mb-3">
+                    <i class="fas fa-shopping-bag text-warning"></i> <span style="color: #FFD700;">Sundar</span> Store
+                </h5>
+                <p class="text-muted">India's premier online shopping destination with amazing products at unbeatable prices.</p>
+                <div class="d-flex gap-2">
+                    <a href="#" class="text-warning"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#" class="text-warning"><i class="fab fa-twitter"></i></a>
+                    <a href="#" class="text-warning"><i class="fab fa-instagram"></i></a>
+                    <a href="#" class="text-warning"><i class="fab fa-youtube"></i></a>
+                </div>
+            </div>
+            
+            <!-- Quick Links -->
+            <div class="col-md-3 mb-4">
+                <h5 class="mb-3">Quick Links</h5>
+                <ul class="list-unstyled text-muted">
+                    <li><a href="{% url 'ekartapp:home' %}" class="text-decoration-none text-muted hover-text">Home</a></li>
+                    <li><a href="{% url 'ekartapp:product_list' %}" class="text-decoration-none text-muted hover-text">Products</a></li>
+                    <li><a href="{% url 'ekartapp:about' %}" class="text-decoration-none text-muted hover-text">About Us</a></li>
+                    <li><a href="{% url 'ekartapp:contact' %}" class="text-decoration-none text-muted hover-text">Contact</a></li>
+                </ul>
+            </div>
+            
+            <!-- Customer Service -->
+            <div class="col-md-3 mb-4">
+                <h5 class="mb-3">Customer Service</h5>
+                <ul class="list-unstyled text-muted">
+                    <li><a href="#" class="text-decoration-none text-muted hover-text">Shipping Info</a></li>
+                    <li><a href="#" class="text-decoration-none text-muted hover-text">Returns & Refunds</a></li>
+                    <li><a href="#" class="text-decoration-none text-muted hover-text">FAQ</a></li>
+                    <li><a href="#" class="text-decoration-none text-muted hover-text">Privacy Policy</a></li>
+                </ul>
+            </div>
+            
+            <!-- Contact Info -->
+            <div class="col-md-3 mb-4">
+                <h5 class="mb-3">Contact Info</h5>
+                <ul class="list-unstyled text-muted">
+                    <li class="mb-2"><i class="fas fa-phone text-warning"></i> <span class="ms-2">1-800-SUNDAR-123</span></li>
+                    <li class="mb-2"><i class="fas fa-envelope text-warning"></i> <span class="ms-2">support@sundarstore.com</span></li>
+                    <li class="mb-2"><i class="fas fa-map-marker-alt text-warning"></i> <span class="ms-2">Mumbai, India</span></li>
+                </ul>
+            </div>
+        </div>
+        
+        <hr class="bg-secondary">
+        
+        <!-- Copyright -->
+        <div class="row align-items-center">
+            <div class="col-md-6">
+                <p class="text-muted mb-0">&copy; 2026 Sundar Store. All rights reserved.</p>
+            </div>
+            <div class="col-md-6 text-md-end">
+                <p class="text-muted mb-0">
+                    <i class="fas fa-lock"></i> Secure Shopping | 100% Genuine Products
+                </p>
+            </div>
+        </div>
+    </div>
+</footer>
+
+<style>
+    .hover-text:hover {
+        color: #FFD700 !important;
+        transition: color 0.3s;
+    }
+</style>

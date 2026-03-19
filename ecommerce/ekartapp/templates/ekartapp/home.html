@@ -1,0 +1,426 @@
+{% extends "ekartapp/base.html" %}
+{% load static %}
+
+{% block title %}Home - Sundar Store | Online Shopping in India{% endblock %}
+
+{% block content %}
+<!-- Hero Banner Carousel -->
+<div id="heroCarousel" class="carousel slide" data-bs-ride="carousel">
+    <div class="carousel-inner">
+        <div class="carousel-item active"
+            style="background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%); height: 400px;">
+            <div class="container h-100 d-flex align-items-center">
+                <div class="row w-100">
+                    <div class="col-lg-6 text-white d-flex flex-column justify-content-center">
+                        <h1 class="display-4 fw-bold mb-3">Welcome to Sundar Store</h1>
+                        <p class="lead mb-4">India's Premier Online Shopping Destination</p>
+                        <p class="fs-5 mb-4">Shop Amazing Products at Unbeatable Prices</p>
+                        <div>
+                            <a href="{% url 'ekartapp:product_list' %}" class="btn btn-warning btn-lg fw-bold me-3">
+                                <i class="fas fa-shopping-bag"></i> Shop Now
+                            </a>
+                            <a href="{% url 'ekartapp:about' %}" class="btn btn-outline-light btn-lg fw-bold">
+                                Learn More
+                            </a>
+                        </div>
+                    </div>
+                    <div class="col-lg-6 d-flex align-items-center justify-content-center">
+                        <i class="fas fa-shopping-bags" style="font-size: 200px; color: rgba(255,255,255,0.1);"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="carousel-item"
+            style="background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%); height: 400px;">
+            <div class="container h-100 d-flex align-items-center">
+                <div class="row w-100">
+                    <div class="col-lg-6 text-white d-flex flex-column justify-content-center">
+                        <h2 class="display-4 fw-bold mb-3">Exclusive Deals</h2>
+                        <p class="lead mb-4">Up to 50% OFF on Selected Products</p>
+                        <a href="{% url 'ekartapp:product_list' %}" class="btn btn-warning btn-lg fw-bold">View
+                            Deals</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <button class="carousel-control-prev" type="button" data-bs-target="#heroCarousel" data-bs-slide="prev">
+        <span class="carousel-control-prev-icon"></span>
+    </button>
+    <button class="carousel-control-next" type="button" data-bs-target="#heroCarousel" data-bs-slide="next">
+        <span class="carousel-control-next-icon"></span>
+    </button>
+</div>
+
+<!-- Featured Categories -->
+<section class="py-5 bg-light">
+    <div class="container">
+        <h2 class="mb-4 fw-bold">Featured Categories</h2>
+        <div class="row g-3">
+            <div class="col-md-3 col-sm-6">
+                <div class="card h-100 border-0 shadow-sm text-center cursor-pointer hover-scale"
+                    style="transition: transform 0.3s;">
+                    <div class="card-body">
+                        <i class="fas fa-laptop fs-1 text-primary mb-3"></i>
+                        <h5 class="card-title">Electronics</h5>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-3 col-sm-6">
+                <div class="card h-100 border-0 shadow-sm text-center cursor-pointer hover-scale"
+                    style="transition: transform 0.3s;">
+                    <div class="card-body">
+                        <i class="fas fa-book fs-1 text-success mb-3"></i>
+                        <h5 class="card-title">Books</h5>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-3 col-sm-6">
+                <div class="card h-100 border-0 shadow-sm text-center cursor-pointer hover-scale"
+                    style="transition: transform 0.3s;">
+                    <div class="card-body">
+                        <i class="fas fa-dumbbell fs-1 text-danger mb-3"></i>
+                        <h5 class="card-title">Sports</h5>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-3 col-sm-6">
+                <div class="card h-100 border-0 shadow-sm text-center cursor-pointer hover-scale"
+                    style="transition: transform 0.3s;">
+                    <div class="card-body">
+                        <i class="fas fa-tshirt fs-1 text-warning mb-3"></i>
+                        <h5 class="card-title">Fashion</h5>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Featured Products -->
+<section class="py-5">
+    <div class="container">
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <h2 class="fw-bold mb-0">Featured Products</h2>
+            <a href="{% url 'ekartapp:product_list' %}" class="btn btn-primary">View All <i
+                    class="fas fa-arrow-right ms-2"></i></a>
+        </div>
+
+        {% if featured_products %}
+        <div class="row g-4">
+            {% for product in featured_products %}
+            <div class="col-xl-3 col-lg-4 col-md-6">
+                <div class="card h-100 border-0 shadow-sm position-relative" style="overflow: hidden;">
+                    <!-- Badge -->
+                    <div class="position-absolute top-0 start-0 m-2 z-3">
+                        <span class="badge bg-danger">Featured</span>
+                        <span class="badge bg-success ms-2">Free Delivery</span>
+                    </div>
+
+                    <!-- Product Image -->
+                    <div class="position-relative" style="height: 250px; overflow: hidden; background-color: #f0f0f0;">
+                        {% if product.images.first %}
+                        <img src="{{ product.images.first.image.url }}" class="card-img-top h-100 w-100"
+                            style="object-fit: cover; transition: transform 0.3s;" alt="{{ product.name }}"
+                            onerror="this.onerror=null;this.src='https://via.placeholder.com/300x250?text=No+Image';">
+                        {% else %}
+                        <div class="h-100 w-100 d-flex align-items-center justify-content-center">
+                            <i class="fas fa-image" style="font-size:60px;color:#ddd;"></i>
+                        </div>
+                        {% endif %}
+                        <div class="position-absolute bottom-0 start-0 w-100 bg-dark bg-opacity-75 text-white p-2"
+                            style="transform: translateY(100%); transition: transform 0.3s;">
+                            <a href="{% url 'ekartapp:product_detail' product.slug %}"
+                                class="btn btn-warning btn-sm w-100">
+                                <i class="fas fa-eye"></i> View Details
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- Product Info -->
+                    <div class="card-body d-flex flex-column">
+                        <h6 class="card-title fw-bold text-truncate">{{ product.name }}</h6>
+                        <p class="text-muted small mb-2">{{ product.brand.name|default:"Brand" }}</p>
+
+                        <!-- Rating -->
+                        <div class="mb-2">
+                            {% for i in "12345" %}
+                            {% if forloop.counter <= product.average_rating %} <i class="fas fa-star text-warning"></i>
+                                {% else %}
+                                <i class="far fa-star text-muted"></i>
+                                {% endif %}
+                                {% endfor %}
+                                <small class="text-muted">({{ product.average_rating }})</small>
+                        </div>
+
+                        <!-- Price -->
+                        <div class="mb-3">
+                            <h5 class="mb-0 text-danger fw-bold">₹{{ product.price|floatformat:0 }}</h5>
+                            <small class="text-muted text-decoration-line-through">₹{{
+                                product.price|add:"5000"|floatformat:0 }}</small>
+                        </div>
+
+                        <!-- Buttons -->
+                        <div class="d-grid gap-2 mt-auto">
+                            <button class="btn btn-warning fw-bold add-to-cart-btn" data-product-id="{{ product.id }}">
+                                <i class="fas fa-cart-plus"></i> Add to Cart
+                            </button>
+                            <button class="btn btn-outline-primary wishlist-btn" data-product-id="{{ product.id }}">
+                                <i class="fas fa-heart"></i> Wishlist
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+        {% else %}
+        <div class="alert alert-info text-center py-5">
+            <i class="fas fa-inbox fs-1 mb-3"></i>
+            <p class="mb-0">Featured products coming soon!</p>
+        </div>
+        {% endif %}
+    </div>
+</section>
+
+<!-- Best Sellers -->
+{% if bestsellers %}
+<section class="py-5 bg-light">
+    <div class="container">
+        <h2 class="fw-bold mb-4">Best Sellers</h2>
+        <div class="row g-4">
+            {% for product in bestsellers %}
+            <div class="col-xl-3 col-lg-4 col-md-6">
+                <div class="card h-100 border-0 shadow-sm position-relative">
+                    <div class="position-absolute top-0 start-0 m-2 z-3">
+                        <span class="badge bg-danger">Best Seller</span>
+                    </div>
+                    <div style="height: 250px; overflow: hidden; background-color: #f0f0f0;">
+                        {% if product.images.first %}
+                        <img src="{{ product.images.first.image.url }}" class="card-img-top h-100 w-100"
+                            style="object-fit: cover;" alt="{{ product.name }}"
+                            onerror="this.onerror=null;this.src='https://via.placeholder.com/300x250?text=No+Image';">
+                        {% else %}
+                        <div class="h-100 w-100 d-flex align-items-center justify-content-center"
+                            style="background:#f0f0f0;">
+                            <i class="fas fa-image" style="font-size:60px;color:#ddd;"></i>
+                        </div>
+                        {% endif %}
+                    </div>
+                    <div class="card-body d-flex flex-column">
+                        <h6 class="card-title fw-bold text-truncate">{{ product.name }}</h6>
+                        <h5 class="mb-0 text-danger fw-bold mt-2">₹{{ product.price|floatformat:0 }}</h5>
+                        <div class="d-grid gap-2 mt-auto">
+                            <button class="btn btn-warning fw-bold mt-3 add-to-cart-btn"
+                                data-product-id="{{ product.id }}">
+                                <i class="fas fa-cart-plus"></i> Add to Cart
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+{% endif %}
+
+<!-- Recent Products -->
+{% if recent_products %}
+<section class="py-5">
+    <div class="container">
+        <h2 class="fw-bold mb-4">Recent Arrivals</h2>
+        <div class="row g-4">
+            {% for product in recent_products %}
+            <div class="col-xl-3 col-lg-4 col-md-6">
+                <div class="card h-100 border-0 shadow-sm">
+                    <div style="height: 200px; overflow: hidden; background-color: #f0f0f0;">
+                        {% if product.images.first %}
+                        <img src="{{ product.images.first.image.url }}" class="card-img-top h-100 w-100"
+                            style="object-fit: cover;" alt="{{ product.name }}"
+                            onerror="this.onerror=null;this.src='https://via.placeholder.com/300x200?text=No+Image';">
+                        {% else %}
+                        <div class="h-100 w-100 d-flex align-items-center justify-content-center"
+                            style="background:#f0f0f0;">
+                            <i class="fas fa-image" style="font-size:60px;color:#ddd;"></i>
+                        </div>
+                        {% endif %}
+                    </div>
+                    <div class="card-body d-flex flex-column">
+                        <h6 class="card-title fw-bold text-truncate">{{ product.name }}</h6>
+                        <h5 class="mb-2 text-danger fw-bold">₹{{ product.price|floatformat:0 }}</h5>
+                        <button class="btn btn-sm btn-warning fw-bold mt-auto add-to-cart-btn"
+                            data-product-id="{{ product.id }}">
+                            Add to Cart
+                        </button>
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+{% endif %}
+
+<!-- Statistics/Benefits -->
+<section class="py-5 bg-light">
+    <div class="container">
+        <div class="row text-center g-4">
+            <div class="col-md-3">
+                <div class="mb-3">
+                    <i class="fas fa-truck fs-1 text-primary"></i>
+                </div>
+                <h5 class="fw-bold">Fast Delivery</h5>
+                <p class="text-muted small">Quick and reliable shipping across India</p>
+            </div>
+            <div class="col-md-3">
+                <div class="mb-3">
+                    <i class="fas fa-shield-alt fs-1 text-success"></i>
+                </div>
+                <h5 class="fw-bold">Secure Payment</h5>
+                <p class="text-muted small">Safe and encrypted payment processing</p>
+            </div>
+            <div class="col-md-3">
+                <div class="mb-3">
+                    <i class="fas fa-undo fs-1 text-warning"></i>
+                </div>
+                <h5 class="fw-bold">Easy Returns</h5>
+                <p class="text-muted small">30-day money-back guarantee</p>
+            </div>
+            <div class="col-md-3">
+                <div class="mb-3">
+                    <i class="fas fa-headset fs-1 text-info"></i>
+                </div>
+                <h5 class="fw-bold">24/7 Support</h5>
+                <p class="text-muted small">Customer support always available</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<style>
+    .hover-scale:hover {
+        transform: scale(1.05);
+    }
+
+    .card {
+        transition: box-shadow 0.3s, transform 0.3s;
+    }
+
+    .card:hover {
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2) !important;
+        transform: translateY(-5px);
+    }
+
+    .cursor-pointer {
+        cursor: pointer;
+    }
+</style>
+
+<!-- Centralized cart/wishlist handlers are provided in static/js/cart.js and wishlist.js -->
+
+<!-- Categories Section -->
+{% if categories %}
+<div class="mb-5">
+    <h2 class="mb-4">
+        <i class="fas fa-list me-2"></i>Shop by Category
+    </h2>
+    <div class="row">
+        {% for category in categories|slice:":6" %}
+        <div class="col-md-4 col-lg-2 mb-3">
+            <a href="{% url 'ekartapp:product_list' %}?category={{ category.id }}" class="text-decoration-none">
+                <div
+                    class="neomorph p-4 rounded-3 text-center h-100 d-flex flex-column align-items-center justify-content-center">
+                    <i class="fas fa-music text-primary mb-3" style="font-size: 2rem;"></i>
+                    <h6 class="text-dark">{{ category.name }}</h6>
+                    <small class="text-muted">Browse →</small>
+                </div>
+            </a>
+        </div>
+        {% endfor %}
+    </div>
+</div>
+{% endif %}
+
+<!-- Recent Products Section -->
+{% if recent_products %}
+<div class="mb-5">
+    <h2 class="mb-4">
+        <i class="fas fa-clock me-2"></i>Recently Added
+    </h2>
+    <div class="row">
+        {% for product in recent_products|slice:":4" %}
+        <div class="col-md-6 col-lg-3">
+            {% include "ekartapp/includes/_product_card.html" %}
+        </div>
+        {% endfor %}
+    </div>
+</div>
+{% endif %}
+
+<!-- Bestsellers Section -->
+{% if bestsellers %}
+<div class="mb-5">
+    <h2 class="mb-4">
+        <i class="fas fa-fire text-danger me-2"></i>Bestsellers
+    </h2>
+    <div class="row">
+        {% for product in bestsellers|slice:":4" %}
+        <div class="col-md-6 col-lg-3">
+            {% include "ekartapp/includes/_product_card.html" %}
+        </div>
+        {% endfor %}
+    </div>
+</div>
+{% endif %}
+
+<!-- Features Section -->
+<div class="row mb-5">
+    <div class="col-md-3 mb-3">
+        <div class="neomorph p-4 rounded-3 text-center">
+            <i class="fas fa-truck text-primary mb-3" style="font-size: 2rem;"></i>
+            <h6>Free Shipping</h6>
+            <p class="text-muted small">On orders over $50</p>
+        </div>
+    </div>
+    <div class="col-md-3 mb-3">
+        <div class="neomorph p-4 rounded-3 text-center">
+            <i class="fas fa-shield-alt text-primary mb-3" style="font-size: 2rem;"></i>
+            <h6>Secure Checkout</h6>
+            <p class="text-muted small">100% SSL encrypted</p>
+        </div>
+    </div>
+    <div class="col-md-3 mb-3">
+        <div class="neomorph p-4 rounded-3 text-center">
+            <i class="fas fa-undo text-primary mb-3" style="font-size: 2rem;"></i>
+            <h6>Easy Returns</h6>
+            <p class="text-muted small">30-day return policy</p>
+        </div>
+    </div>
+    <div class="col-md-3 mb-3">
+        <div class="neomorph p-4 rounded-3 text-center">
+            <i class="fas fa-headset text-primary mb-3" style="font-size: 2rem;"></i>
+            <h6>24/7 Support</h6>
+            <p class="text-muted small">Friendly customer service</p>
+        </div>
+    </div>
+</div>
+
+<!-- Newsletter Section -->
+<div class="neomorph p-5 rounded-4 mb-5 bg-primary text-white">
+    <div class="row align-items-center">
+        <div class="col-lg-6">
+            <h3 class="mb-2">Subscribe to Our Newsletter</h3>
+            <p>Get exclusive deals and the latest audio trends delivered to your inbox.</p>
+        </div>
+        <div class="col-lg-6">
+            <form method="post" action="{% url 'ekartapp:contact' %}" class="d-flex gap-2">
+                {% csrf_token %}
+                <input type="email" name="email" class="form-control" placeholder="Your email" required>
+                <button type="submit" class="btn btn-light">Subscribe</button>
+            </form>
+        </div>
+    </div>
+</div>
+</div>
+{% endblock %}

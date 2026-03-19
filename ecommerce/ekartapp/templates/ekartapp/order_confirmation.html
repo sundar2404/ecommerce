@@ -1,0 +1,160 @@
+{% extends "ekartapp/base.html" %}
+{% load static %}
+
+{% block title %}Order Confirmation - Nitec Audio Store{% endblock %}
+
+{% block content %}
+<div class="container">
+    <div class="row justify-content-center mb-5">
+        <div class="col-lg-8">
+            <!-- Success Badge -->
+            <div class="text-center mb-5">
+                <div class="neomorph d-inline-block p-4 rounded-circle mb-4" style="width: 120px; height: 120px; display: flex; align-items: center; justify-content: center;">
+                    <i class="fas fa-check-circle text-success" style="font-size: 4rem;"></i>
+                </div>
+                <h1 class="mb-2">Thank You!</h1>
+                <p class="text-muted lead">Your order has been confirmed</p>
+            </div>
+            
+            <!-- Order Details -->
+            <div class="neomorph p-5 rounded-3 mb-4">
+                <div class="row mb-4">
+                    <div class="col-md-6">
+                        <small class="text-muted d-block mb-2">Order Number</small>
+                        <h5 class="mb-0">#{{ order.order_number }}</h5>
+                    </div>
+                    <div class="col-md-6 text-md-end">
+                        <small class="text-muted d-block mb-2">Order Date</small>
+                        <h5 class="mb-0">{{ order.created_at|date:"M d, Y" }}</h5>
+                    </div>
+                </div>
+                
+                <hr>
+                
+                <div class="row">
+                    <div class="col-md-6">
+                        <small class="text-muted d-block mb-2">Status</small>
+                        <p class="mb-0">
+                            <span class="badge bg-info">{{ order.get_status_display }}</span>
+                        </p>
+                    </div>
+                    <div class="col-md-6 text-md-end">
+                        <small class="text-muted d-block mb-2">Total Amount</small>
+                        <h5 class="text-primary mb-0">${{ order.total_amount|floatformat:2 }}</h5>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Order Items -->
+            <div class="neomorph p-5 rounded-3 mb-4">
+                <h5 class="mb-4">Order Items</h5>
+                
+                {% for item in order.items.all %}
+                <div class="row align-items-center mb-3 pb-3 {% if not forloop.last %}border-bottom{% endif %}">
+                    <div class="col-2">
+                        {% if item.product.images.first %}
+                            <img src="{{ item.product.images.first.image.url }}" 
+                                 alt="{{ item.product.name }}" 
+                                 class="img-fluid rounded">
+                        {% endif %}
+                    </div>
+                    <div class="col-5">
+                        <h6 class="mb-1">{{ item.product.name }}</h6>
+                        {% if item.selected_color %}
+                        <small class="text-muted">Color: {{ item.selected_color }}</small>
+                        {% endif %}
+                    </div>
+                    <div class="col-2">
+                        <small class="text-muted">Qty: {{ item.quantity }}</small>
+                    </div>
+                    <div class="col-3 text-end">
+                        <strong>${{ item.quantity|add:0|mul:item.price|floatformat:2 }}</strong>
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+            
+            <!-- Pricing Breakdown -->
+            <div class="row mb-4">
+                <div class="col-md-6 offset-md-6">
+                    <div class="neomorph p-4 rounded-3">
+                        <div class="d-flex justify-content-between mb-2">
+                            <span>Subtotal</span>
+                            <span>${{ order.subtotal|floatformat:2 }}</span>
+                        </div>
+                        <div class="d-flex justify-content-between mb-2">
+                            <span>Shipping</span>
+                            <span>${{ order.shipping_cost|floatformat:2 }}</span>
+                        </div>
+                        <div class="d-flex justify-content-between mb-2">
+                            <span>Tax</span>
+                            <span>${{ order.tax_amount|floatformat:2 }}</span>
+                        </div>
+                        {% if order.discount_amount %}
+                        <div class="d-flex justify-content-between mb-3 text-success">
+                            <span>Discount</span>
+                            <span>-${{ order.discount_amount|floatformat:2 }}</span>
+                        </div>
+                        {% endif %}
+                        <hr>
+                        <div class="d-flex justify-content-between">
+                            <h6>Total</h6>
+                            <h6 class="text-primary">${{ order.total_amount|floatformat:2 }}</h6>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Shipping Address -->
+            <div class="neomorph p-5 rounded-3 mb-4">
+                <h5 class="mb-4">
+                    <i class="fas fa-map-marker-alt text-primary me-2"></i>Shipping Address
+                </h5>
+                
+                <p class="mb-1"><strong>{{ order.shipping_address.full_name }}</strong></p>
+                <p class="mb-1 text-muted">{{ order.shipping_address.street_address_1 }}</p>
+                {% if order.shipping_address.street_address_2 %}
+                <p class="mb-1 text-muted">{{ order.shipping_address.street_address_2 }}</p>
+                {% endif %}
+                <p class="mb-1 text-muted">{{ order.shipping_address.city }}, {{ order.shipping_address.state }} {{ order.shipping_address.postal_code }}</p>
+                <p class="text-muted">{{ order.shipping_address.country }}</p>
+                
+                {% if order.shipping_address.phone_number %}
+                <hr class="my-3">
+                <small class="text-muted">
+                    <i class="fas fa-phone"></i> {{ order.shipping_address.phone_number }}
+                </small>
+                {% endif %}
+            </div>
+            
+            <!-- Next Steps -->
+            <div class="alert alert-info mb-4">
+                <h6 class="mb-2">
+                    <i class="fas fa-envelope text-primary me-2"></i>What's Next?
+                </h6>
+                <ul class="mb-0">
+                    <li>A confirmation email has been sent to {{ order.user.email|default:order.guest_email }}</li>
+                    <li>You can track your order using the order number above</li>
+                    <li>Your items will be shipped within 24 hours</li>
+                    <li>You'll receive tracking information via email</li>
+                </ul>
+            </div>
+            
+            <!-- Action Buttons -->
+            <div class="d-grid gap-2">
+                <a href="{% url 'ekartapp:order_detail' order.id %}" class="btn btn-primary btn-lg neomorph-btn">
+                    <i class="fas fa-eye me-2"></i> View Order Details
+                </a>
+                <a href="{% url 'ekartapp:product_list' %}" class="btn btn-outline-primary btn-lg">
+                    <i class="fas fa-shopping-bag me-2"></i> Continue Shopping
+                </a>
+                {% if user.is_authenticated %}
+                <a href="{% url 'ekartapp:account' %}" class="btn btn-outline-secondary btn-lg">
+                    <i class="fas fa-user me-2"></i> My Account
+                </a>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

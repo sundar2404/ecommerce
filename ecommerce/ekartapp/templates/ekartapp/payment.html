@@ -1,0 +1,252 @@
+{% extends "ekartapp/base.html" %}
+{% load static %}
+
+{% block title %}Payment - Nitec Audio Store{% endblock %}
+
+{% block content %}
+<div class="container">
+    <h1 class="mb-4">
+        <i class="fas fa-credit-card me-2"></i>Payment
+    </h1>
+    
+    <div class="row">
+        <!-- Payment Form -->
+        <div class="col-lg-8 mb-4">
+            <form method="post" id="payment-form">
+                {% csrf_token %}
+                
+                <!-- Order Details -->
+                <div class="neomorph p-4 rounded-3 mb-4">
+                    <h5 class="mb-3">
+                        <i class="fas fa-receipt text-primary"></i> Order Details
+                    </h5>
+                    
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <small class="text-muted">Order Number</small>
+                            <p class="fw-bold">#{{ order.order_number }}</p>
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <small class="text-muted">Order Date</small>
+                            <p class="fw-bold">{{ order.created_at|date:"M d, Y" }}</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Shipping Address -->
+                <div class="neomorph p-4 rounded-3 mb-4">
+                    <h5 class="mb-3">
+                        <i class="fas fa-map-marker-alt text-primary"></i> Shipping Address
+                    </h5>
+                    
+                    <p class="mb-1"><strong>{{ order.shipping_address.full_name }}</strong></p>
+                    <p class="mb-1 text-muted">{{ order.shipping_address.address_line1 }}</p>
+                    {% if order.shipping_address.address_line2 %}
+                    <p class="mb-1 text-muted">{{ order.shipping_address.address_line2 }}</p>
+                    {% endif %}
+                    <p class="text-muted">{{ order.shipping_address.city }}, {{ order.shipping_address.state }} {{ order.shipping_address.postal_code }}</p>
+                </div>
+                
+                <!-- Payment Method Selection -->
+                <div class="neomorph p-4 rounded-3 mb-4">
+                    <h5 class="mb-4">
+                        <i class="fas fa-wallet text-primary"></i> Payment Method
+                    </h5>
+                    
+                    <!-- Credit Card -->
+                    <div class="form-check neomorph-light p-3 rounded-2 mb-3">
+                        <input class="form-check-input" type="radio" name="payment_method" 
+                               value="credit_card" id="credit_card" checked>
+                        <label class="form-check-label w-100" for="credit_card">
+                            <i class="fab fa-cc-visa"></i> Credit Card
+                        </label>
+                    </div>
+                    
+                    <!-- Debit Card -->
+                    <div class="form-check neomorph-light p-3 rounded-2 mb-3">
+                        <input class="form-check-input" type="radio" name="payment_method" 
+                               value="debit_card" id="debit_card">
+                        <label class="form-check-label w-100" for="debit_card">
+                            <i class="fab fa-cc-mastercard"></i> Debit Card
+                        </label>
+                    </div>
+                    
+                    <!-- PayPal -->
+                    <div class="form-check neomorph-light p-3 rounded-2 mb-3">
+                        <input class="form-check-input" type="radio" name="payment_method" 
+                               value="paypal" id="paypal">
+                        <label class="form-check-label w-100" for="paypal">
+                            <i class="fab fa-paypal"></i> PayPal
+                        </label>
+                    </div>
+                    
+                    <!-- Apple Pay -->
+                    <div class="form-check neomorph-light p-3 rounded-2 mb-3">
+                        <input class="form-check-input" type="radio" name="payment_method" 
+                               value="apple_pay" id="apple_pay">
+                        <label class="form-check-label w-100" for="apple_pay">
+                            <i class="fab fa-apple"></i> Apple Pay
+                        </label>
+                    </div>
+                    
+                    <!-- Google Pay -->
+                    <div class="form-check neomorph-light p-3 rounded-2">
+                        <input class="form-check-input" type="radio" name="payment_method" 
+                               value="google_pay" id="google_pay">
+                        <label class="form-check-label w-100" for="google_pay">
+                            <i class="fab fa-google"></i> Google Pay
+                        </label>
+                    </div>
+                </div>
+                
+                <!-- Card Details (shown if credit/debit selected) -->
+                <div id="card-section" class="neomorph p-4 rounded-3 mb-4">
+                    <h5 class="mb-4">Card Information</h5>
+                    
+                    <div class="mb-3">
+                        <label for="cardholder" class="form-label">Cardholder Name</label>
+                        <input type="text" class="form-control neomorph-input" id="cardholder" 
+                               name="cardholder" placeholder="John Doe">
+                    </div>
+                    
+                    <div class="mb-3">
+                        <label for="card_number" class="form-label">Card Number</label>
+                        <input type="text" class="form-control neomorph-input" id="card_number" 
+                               name="card_number" placeholder="1234 5678 9012 3456" maxlength="19">
+                    </div>
+                    
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label for="expiry" class="form-label">Expiry Date (MM/YY)</label>
+                            <input type="text" class="form-control neomorph-input" id="expiry" 
+                                   name="expiry" placeholder="MM/YY" maxlength="5">
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <label for="cvv" class="form-label">CVV</label>
+                            <input type="text" class="form-control neomorph-input" id="cvv" 
+                                   name="cvv" placeholder="123" maxlength="4">
+                        </div>
+                    </div>
+                    
+                    <div class="form-check">
+                        <input class="form-check-input" type="checkbox" id="save_card" name="save_card">
+                        <label class="form-check-label" for="save_card">
+                            Save this card for future purchases
+                        </label>
+                    </div>
+                </div>
+                
+                <!-- Security Notice -->
+                <div class="alert alert-info mb-4">
+                    <i class="fas fa-lock text-primary"></i>
+                    <strong>Secure Payment</strong> - Your payment information is encrypted and secure.
+                </div>
+                
+                <!-- Submit Button -->
+                <button type="submit" class="btn btn-primary btn-lg w-100 neomorph-btn mb-2">
+                    <i class="fas fa-check-circle me-2"></i> Complete Payment - ${{ order.total_amount|floatformat:2 }}
+                </button>
+                
+                <!-- Back Button -->
+                <a href="{% url 'ekartapp:checkout' %}" class="btn btn-outline-secondary btn-lg w-100">
+                    <i class="fas fa-arrow-left me-2"></i> Back to Checkout
+                </a>
+            </form>
+        </div>
+        
+        <!-- Order Summary -->
+        <div class="col-lg-4">
+            <div class="neomorph p-4 rounded-3 sticky-top" style="top: 80px;">
+                <h5 class="mb-4">Order Summary</h5>
+                
+                <!-- Items -->
+                <h6 class="mb-3">Items</h6>
+                {% for item in order.orderitem_set.all %}
+                <div class="d-flex justify-content-between text-muted mb-2 pb-2 border-bottom">
+                    <small>{{ item.product.name }} x {{ item.quantity }}</small>
+                    <small class="fw-bold">${{ item.quantity|add:0|mul:item.price|floatformat:2 }}</small>
+                </div>
+                {% endfor %}
+                
+                <hr>
+                
+                <!-- Totals -->
+                <div class="mb-2">
+                    <div class="d-flex justify-content-between mb-2">
+                        <span>Subtotal</span>
+                        <span>${{ order.subtotal|floatformat:2 }}</span>
+                    </div>
+                    <div class="d-flex justify-content-between mb-2">
+                        <span>Shipping</span>
+                        <span>${{ order.shipping_cost|floatformat:2 }}</span>
+                    </div>
+                    <div class="d-flex justify-content-between mb-2">
+                        <span>Tax</span>
+                        <span>${{ order.tax_amount|floatformat:2 }}</span>
+                    </div>
+                    {% if order.discount_amount %}
+                    <div class="d-flex justify-content-between mb-2 text-success">
+                        <span>Discount</span>
+                        <span>-${{ order.discount_amount|floatformat:2 }}</span>
+                    </div>
+                    {% endif %}
+                </div>
+                
+                <hr>
+                
+                <div class="d-flex justify-content-between">
+                    <h6>Total</h6>
+                    <h6 class="text-primary">${{ order.total_amount|floatformat:2 }}</h6>
+                </div>
+                
+                <!-- Security Badge -->
+                <div class="mt-4 pt-4 border-top text-center">
+                    <small class="text-muted">
+                        <i class="fas fa-shield-alt text-success"></i><br>
+                        100% Secure &amp; Encrypted<br>
+                        SSL Protected
+                    </small>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+{% endblock %}
+
+{% block extra_js %}
+<script>
+// Card number formatting
+document.getElementById('card_number').addEventListener('input', function(e) {
+    let value = e.target.value.replace(/\s/g, '').replace(/\D/g, '');
+    let formatted = value.replace(/(\d{4})/g, '$1 ').trim();
+    e.target.value = formatted;
+});
+
+// Expiry date formatting
+document.getElementById('expiry').addEventListener('input', function(e) {
+    let value = e.target.value.replace(/\D/g, '');
+    if (value.length >= 2) {
+        value = value.slice(0, 2) + '/' + value.slice(2, 4);
+    }
+    e.target.value = value;
+});
+
+// CVV only numbers
+document.getElementById('cvv').addEventListener('input', function(e) {
+    e.target.value = e.target.value.replace(/\D/g, '');
+});
+
+// Show/hide card section based on payment method
+document.querySelectorAll('input[name="payment_method"]').forEach(radio => {
+    radio.addEventListener('change', function() {
+        const cardSection = document.getElementById('card-section');
+        if (['credit_card', 'debit_card'].includes(this.value)) {
+            cardSection.style.display = 'block';
+        } else {
+            cardSection.style.display = 'none';
+        }
+    });
+});
+</script>
+{% endblock %}

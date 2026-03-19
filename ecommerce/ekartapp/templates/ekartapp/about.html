@@ -1,0 +1,118 @@
+{% extends 'ekartapp/base.html' %}
+{% load static %}
+
+{% block title %}About Sundar Store - India's Premier Online Shopping Destination{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+    <h1 class="mb-5 text-center fw-bold" style="color: #1e3c72;">About Sundar Store</h1>
+    
+    <!-- Company Overview -->
+    <div class="row mb-5 align-items-center">
+        <div class="col-lg-6 mb-4 mb-lg-0">
+            <div class="p-5" style="background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%); color: white; border-radius: 12px;">
+                <h2 class="mb-3">Your Trusted Online Shopping Destination</h2>
+                <p class="mt-3 lead">
+                    Sundar Store is committed to providing the best shopping experience in India with quality products,
+                    competitive prices, and exceptional customer service. Shop with confidence!
+                </p>
+                <p class="mt-3">
+                    Since our launch, we have served thousands of happy customers with a wide range of products
+                    from electronics to fashion to home & kitchen items.
+                </p>
+            </div>
+        </div>
+        <div class="col-lg-6">
+            <div class="p-5 text-center">
+                <i class="fas fa-shopping-bags" style="font-size: 150px; color: #FFD700; opacity: 0.8;"></i>
+            </div>
+        </div>
+    </div>
+
+    <!-- Company Stats -->
+    <div class="row mb-5">
+        <div class="col-md-3 mb-4">
+            <div class="p-4 text-center border-0 shadow-sm" style="border-radius: 12px; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white;">
+                <h3 class="text-warning">{{ company_stats.products }}</h3>
+                <p class="text-white-50">Active Products</p>
+            </div>
+        </div>
+        <div class="col-md-3 mb-4">
+            <div class="p-4 text-center border-0 shadow-sm" style="border-radius: 12px; background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%); color: white;">
+                <h3 class="text-white">{{ company_stats.orders }}</h3>
+                <p class="text-white-50">Orders Delivered</p>
+            </div>
+        </div>
+        <div class="col-md-3 mb-4">
+            <div class="p-4 text-center border-0 shadow-sm" style="border-radius: 12px; background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%); color: white;">
+                <h3 class="text-white">{{ company_stats.customers }}</h3>
+                <p class="text-white-50">Happy Customers</p>
+            </div>
+        </div>
+        <div class="col-md-3 mb-4">
+            <div class="p-4 text-center border-0 shadow-sm" style="border-radius: 12px; background: linear-gradient(135deg, #fa709a 0%, #fee140 100%); color: white;">
+                <h3 class="text-white">{{ company_stats.categories }}</h3>
+                <p class="text-white-50">Categories</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Mission & Values -->
+    <div class="row mb-5">
+        <div class="col-lg-4">
+            <div class="p-4 shadow-sm" style="border-radius: 12px; border-left: 4px solid #1e3c72;">
+                <h5 class="fw-bold mb-3"><i class="fas fa-target text-primary me-2"></i>Our Mission</h5>
+                <p class="text-muted mt-3">
+                    To provide an easy, convenient, and enjoyable online shopping experience with 
+                    quality products at affordable prices across India.
+                </p>
+            </div>
+        </div>
+        <div class="col-lg-4">
+            <div class="p-4 shadow-sm" style="border-radius: 12px; border-left: 4px solid #f5576c;">
+                <h5 class="fw-bold mb-3"><i class="fas fa-heart text-danger me-2"></i>Our Values</h5>
+                <p class="text-muted mt-3">
+                    Customer satisfaction, genuine products, honest pricing, transparency,
+                    and excellent service are at the heart of everything we do.
+                </p>
+            </div>
+        </div>
+        <div class="col-lg-4">
+            <div class="p-4 shadow-sm" style="border-radius: 12px; border-left: 4px solid #FFD700;">
+                <h5 class="fw-bold mb-3"><i class="fas fa-handshake text-warning me-2"></i>Our Promise</h5>
+                <p class="text-muted mt-3">
+                    We promise to deliver quality products, fast shipping, easy returns, and
+                    responsive 24/7 customer support for all your shopping needs.
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Why Choose Us -->
+    <div class="row">
+        <div class="col-lg-8 offset-lg-2">
+            <div class="p-5 shadow-sm" style="border-radius: 12px; border-top: 4px solid #1e3c72;">
+                <h3 class="mb-4 fw-bold">Why Choose Sundar Store?</h3>
+                <div class="row">
+                    <div class="col-md-6">
+                        <ul class="list-group list-group-flush">
+                            <li class="list-group-item border-0 py-2"><i class="fas fa-check text-success me-2 fw-bold"></i> Wide selection of quality products</li>
+                            <li class="list-group-item border-0 py-2"><i class="fas fa-check text-success me-2 fw-bold"></i> Competitive Indian pricing (₹)</li>
+                            <li class="list-group-item border-0 py-2"><i class="fas fa-check text-success me-2 fw-bold"></i> Fast & reliable shipping across India</li>
+                            <li class="list-group-item border-0 py-2"><i class="fas fa-check text-success me-2 fw-bold"></i> Easy returns & exchanges</li>
+                        </ul>
+                    </div>
+                    <div class="col-md-6">
+                        <ul class="list-group list-group-flush">
+                            <li class="list-group-item border-0 py-2"><i class="fas fa-check text-success me-2 fw-bold"></i> 24/7 customer support</li>
+                            <li class="list-group-item border-0 py-2"><i class="fas fa-check text-success me-2 fw-bold"></i> Secure payment processing</li>
+                            <li class="list-group-item border-0 py-2"><i class="fas fa-check text-success me-2 fw-bold"></i> 100% Genuine Products</li>
+                            <li class="list-group-item border-0 py-2"><i class="fas fa-check text-success me-2 fw-bold"></i> Best Price Guarantee</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

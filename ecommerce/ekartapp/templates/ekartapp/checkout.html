@@ -1,0 +1,192 @@
+{% extends "ekartapp/base.html" %}
+{% load static %}
+
+{% block title %}Checkout - Nitec Audio Store{% endblock %}
+
+{% block content %}
+<div class="container">
+    <h1 class="mb-4">
+        <i class="fas fa-credit-card me-2"></i>Checkout
+    </h1>
+    
+    <div class="row">
+        <!-- Checkout Form -->
+        <div class="col-lg-8 mb-4">
+            <form method="post" id="checkout-form">
+                {% csrf_token %}
+                
+                <!-- Shipping Address Section -->
+                <div class="neomorph p-4 rounded-3 mb-4">
+                    <h5 class="mb-4">
+                        <i class="fas fa-map-marker-alt text-primary"></i> Shipping Address
+                    </h5>
+                    
+                    <!-- Saved Addresses -->
+                    {% if shipping_addresses %}
+                    <div class="mb-4">
+                        <h6 class="mb-3">Select Saved Address</h6>
+                        <div class="row">
+                            {% for address in shipping_addresses %}
+                            <div class="col-md-6 mb-3">
+                                <div class="form-check neomorph-light p-3 rounded-2">
+                                    <input class="form-check-input" type="radio" name="saved_address" 
+                                           value="{{ address.id }}" id="addr{{ address.id }}">
+                                            <label class="form-check-label w-100" for="addr{{ address.id }}">
+                                                <strong>{{ address.full_name }}</strong><br>
+                                                {{ address.street_address_1 }}, {{ address.city }}, {{ address.state }} {{ address.postal_code }}
+                                                {% if address.is_default %}<span class="badge bg-primary">Default</span>{% endif %}
+                                            </label>
+                                </div>
+                            </div>
+                            {% endfor %}
+                        </div>
+                        
+                        <hr class="my-4">
+                        <h6>Or Enter New Address</h6>
+                    </div>
+                    {% endif %}
+                    
+                    <!-- Address Form -->
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            {{ address_form.full_name }}
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            {{ address_form.email }}
+                        </div>
+                    </div>
+                    
+                    <div class="mb-3">
+                        {{ address_form.address_line1 }}
+                    </div>
+                    
+                    <div class="mb-3">
+                        {{ address_form.address_line2 }}
+                    </div>
+                    
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            {{ address_form.city }}
+                        </div>
+                        <div class="col-md-3 mb-3">
+                            {{ address_form.state }}
+                        </div>
+                        <div class="col-md-3 mb-3">
+                            {{ address_form.postal_code }}
+                        </div>
+                    </div>
+                    
+                    <div class="mb-3">
+                        {{ address_form.country }}
+                    </div>
+                    
+                    <div class="mb-3">
+                        {{ address_form.phone_number }}
+                    </div>
+                </div>
+                
+                <!-- Shipping Method Section -->
+                <div class="neomorph p-4 rounded-3 mb-4">
+                    <h5 class="mb-4">
+                        <i class="fas fa-truck text-primary"></i> Shipping Method
+                    </h5>
+                    
+                    {% for method in shipping_methods %}
+                    <div class="form-check neomorph-light p-3 rounded-2 mb-3">
+                        <input class="form-check-input" type="radio" name="shipping_method" 
+                               value="{{ method.id }}" id="ship{{ method.id }}" 
+                               {% if forloop.first %}checked{% endif %}>
+                        <label class="form-check-label w-100" for="ship{{ method.id }}">
+                            <strong>{{ method.name }}</strong> 
+                            <span class="float-end">${{ method.cost|floatformat:2 }}</span><br>
+                            <small class="text-muted">{{ method.description }} ({{ method.estimated_days }} business days)</small>
+                        </label>
+                    </div>
+                    {% endfor %}
+                </div>
+                
+                <!-- Order Summary -->
+                <div class="neomorph p-4 rounded-3">
+                    <h5 class="mb-4">
+                        <i class="fas fa-receipt text-primary"></i> Order Summary
+                    </h5>
+                    
+                    <div class="mb-3">
+                        <h6>Items ({{ cart_items|length }})</h6>
+                        {% for item in cart_items %}
+                        <div class="d-flex justify-content-between text-muted mb-2">
+                            <small>{{ item.product.name }} x {{ item.quantity }}</small>
+                            <small>${{ item.quantity|add:0|mul:item.price|floatformat:2 }}</small>
+                        </div>
+                        {% endfor %}
+                    </div>
+                    
+                    <hr>
+                    
+                    <div class="d-flex justify-content-between mb-2">
+                        <span>Subtotal</span>
+                        <span>${{ subtotal|floatformat:2 }}</span>
+                    </div>
+                    
+                    <div class="d-flex justify-content-between mb-2">
+                        <span>Shipping</span>
+                        <span id="shipping-cost">$10.00</span>
+                    </div>
+                    
+                    <div class="d-flex justify-content-between mb-3">
+                        <span>Tax (10%)</span>
+                        <span>${{ tax|floatformat:2 }}</span>
+                    </div>
+                    
+                    {% if discount_amount %}
+                    <div class="d-flex justify-content-between mb-3 text-success">
+                        <span>Discount</span>
+                        <span>-${{ discount_amount|floatformat:2 }}</span>
+                    </div>
+                    {% endif %}
+                    
+                    <hr>
+                    
+                    <div class="d-flex justify-content-between">
+                        <h6>Total</h6>
+                        <h6 class="text-primary">${{ total|floatformat:2 }}</h6>
+                    </div>
+                </div>
+                
+                <!-- Submit Button -->
+                <button type="submit" class="btn btn-primary btn-lg w-100 mt-4 neomorph-btn">
+                    <i class="fas fa-arrow-right me-2"></i> Continue to Payment
+                </button>
+            </form>
+        </div>
+        
+        <!-- Cart Summary Sidebar -->
+        <div class="col-lg-4">
+            <div class="neomorph p-4 rounded-3 sticky-top" style="top: 80px;">
+                <h5 class="mb-4">Your Items</h5>
+                
+                {% for item in cart_items %}
+                <div class="d-flex gap-3 mb-3 pb-3 border-bottom">
+                    {% if item.product.images.first %}
+                        <img src="{{ item.product.images.first.image.url }}" 
+                             alt="{{ item.product.name }}" 
+                             class="img-fluid rounded" style="width: 80px; height: 80px; object-fit: cover;">
+                    {% else %}
+                        <div class="bg-light rounded d-flex align-items-center justify-content-center" style="width: 80px; height: 80px;">
+                            <i class="fas fa-image text-muted"></i>
+                        </div>
+                    {% endif %}
+                    
+                    <div class="flex-grow-1">
+                        <h6 class="mb-1">{{ item.product.name|truncatewords:5 }}</h6>
+                        <small class="text-muted">Qty: {{ item.quantity }}</small><br>
+                        <strong>${{ item.quantity|add:0|mul:item.price|floatformat:2 }}</strong>
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+    </div>
+</div>
+
+{% endblock %}

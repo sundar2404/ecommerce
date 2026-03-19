@@ -1,0 +1,65 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="{% block meta_description %}Sundar Store - India's Premier Online Shopping Destination{% endblock %}">
+    <title>{% block title %}Sundar Store - Online Shopping in India{% endblock %}</title>
+    
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Custom Neumorphic CSS -->
+    <link rel="stylesheet" href="{% static 'ekartapp/css/style.css' %}">
+    
+    {% block extra_css %}{% endblock %}
+</head>
+<body class="bg-light">
+    <!-- Navigation Header -->
+    {% include "ekartapp/includes/_header.html" %}
+    
+    <!-- Main Content -->
+    <main class="py-4">
+        <!-- Messages -->
+        {% if messages %}
+            <div class="container mb-4">
+                {% for message in messages %}
+                    <div class="alert alert-{{ message.tags }} alert-dismissible fade show" role="alert">
+                        {{ message }}
+                        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                    </div>
+                {% endfor %}
+            </div>
+        {% endif %}
+        
+        <!-- Page Content -->
+        {% block content %}{% endblock %}
+    </main>
+    
+    <!-- Footer -->
+    {% include "ekartapp/includes/_footer.html" %}
+    
+    <!-- Bootstrap JS Bundle -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <!-- jQuery (optional, for AJAX) -->
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    
+    <!-- Custom JavaScript -->
+    <script src="{% static 'ekartapp/js/main.js' %}"></script>
+    <script src="{% static 'ekartapp/js/cart.js' %}"></script>
+    <script src="{% static 'ekartapp/js/wishlist.js' %}"></script>
+    <script src="{% static 'ekartapp/js/gallery.js' %}"></script>
+    
+    <!-- CSRF Token for AJAX -->
+    <script>
+        const csrfToken = '{{ csrf_token }}';
+    </script>
+    
+    {% block extra_js %}{% endblock %}
+</body>
+</html>

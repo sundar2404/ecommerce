@@ -1,0 +1,160 @@
+{% extends "ekartapp/base.html" %}
+{% load static %}
+
+{% block title %}My Account - Nitec Audio Store{% endblock %}
+
+{% block content %}
+<div class="container my-5">
+    <div class="row">
+        <!-- Sidebar Navigation -->
+        <div class="col-lg-3 mb-4">
+            <div class="neomorph p-4 rounded-3">
+                <div class="text-center mb-4 pb-4 border-bottom">
+                    <div class="avatar-circle mx-auto mb-3" style="width: 80px; height: 80px; border-radius: 50%; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); display: flex; align-items: center; justify-content: center;">
+                        <i class="fas fa-user text-white" style="font-size: 2rem;"></i>
+                    </div>
+                    <h5>{{ user.get_full_name|default:user.email }}</h5>
+                    <small class="text-muted">{{ user.email }}</small>
+                </div>
+                
+                <nav class="nav flex-column">
+                    <a class="nav-link ps-0 {% if active_section == 'overview' %}text-primary{% else %}text-dark{% endif %}" href="{% url 'ekartapp:account' %}">
+                        <i class="fas fa-th-large me-2"></i> Dashboard
+                    </a>
+                    <a class="nav-link ps-0 {% if active_section == 'orders' %}text-primary{% else %}text-dark{% endif %}" href="{% url 'ekartapp:account_orders' %}">
+                        <i class="fas fa-box me-2"></i> Orders
+                    </a>
+                    <a class="nav-link ps-0 {% if active_section == 'addresses' %}text-primary{% else %}text-dark{% endif %}" href="#">
+                        <i class="fas fa-map-marker-alt me-2"></i> Addresses
+                    </a>
+                    <a class="nav-link ps-0 {% if active_section == 'wishlist' %}text-primary{% else %}text-dark{% endif %}" href="{% url 'ekartapp:wishlist' %}">
+                        <i class="fas fa-heart me-2"></i> Wishlist
+                    </a>
+                    <a class="nav-link ps-0 {% if active_section == 'settings' %}text-primary{% else %}text-dark{% endif %}" href="#">
+                        <i class="fas fa-cog me-2"></i> Settings
+                    </a>
+                    <a class="nav-link ps-0 text-danger" href="{% url 'ekartapp:logout' %}">
+                        <i class="fas fa-sign-out-alt me-2"></i> Logout
+                    </a>
+                </nav>
+            </div>
+        </div>
+        
+        <!-- Main Content -->
+        <div class="col-lg-9">
+            {% if active_section == 'overview' or not active_section %}
+            <!-- Overview Section -->
+            <div class="row g-4 mb-5">
+                <!-- Account Info Card -->
+                <div class="col-md-6">
+                    <div class="neomorph p-4 rounded-3 h-100">
+                        <h6 class="mb-4">
+                            <i class="fas fa-user text-primary me-2"></i>Account Information
+                        </h6>
+                        
+                        <div class="mb-3">
+                            <small class="text-muted d-block mb-1">Full Name</small>
+                            <p class="mb-0">{{ user.get_full_name|default:"Not provided" }}</p>
+                        </div>
+                        
+                        <div class="mb-3">
+                            <small class="text-muted d-block mb-1">Email</small>
+                            <p class="mb-0">{{ user.email }}</p>
+                        </div>
+                        
+                        <div class="mb-3">
+                            <small class="text-muted d-block mb-1">Phone Number</small>
+                            <p class="mb-0">{{ user.phone_number|default:"Not provided" }}</p>
+                        </div>
+                        
+                        <div class="mb-0">
+                            <small class="text-muted d-block mb-1">Member Since</small>
+                            <p class="mb-0">{{ user.date_joined|date:"M d, Y" }}</p>
+                        </div>
+                        
+                        <button class="btn btn-sm btn-outline-primary mt-4 w-100">
+                            <i class="fas fa-edit me-1"></i> Edit Profile
+                        </button>
+                    </div>
+                </div>
+                
+                <!-- Quick Stats -->
+                <div class="col-md-6">
+                    <div class="neomorph p-4 rounded-3 h-100">
+                        <h6 class="mb-4">
+                            <i class="fas fa-chart-bar text-primary me-2"></i>Your Activity
+                        </h6>
+                        
+                        <div class="row text-center">
+                            <div class="col-6 mb-3">
+                                <h4 class="text-primary mb-1">{{ total_orders }}</h4>
+                                <small class="text-muted">Total Orders</small>
+                            </div>
+                            <div class="col-6 mb-3">
+                                <h4 class="text-success mb-1">${{ total_spent|floatformat:2 }}</h4>
+                                <small class="text-muted">Total Spent</small>
+                            </div>
+                            <div class="col-6">
+                                <h4 class="text-warning mb-1">{{ total_reviews }}</h4>
+                                <small class="text-muted">Reviews Written</small>
+                            </div>
+                            <div class="col-6">
+                                <h4 class="text-danger mb-1">{{ wishlist_count }}</h4>
+                                <small class="text-muted">Wishlist Items</small>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Recent Orders -->
+            <div class="neomorph p-4 rounded-3">
+                <div class="d-flex justify-content-between align-items-center mb-4">
+                    <h6>
+                        <i class="fas fa-history text-primary me-2"></i>Recent Orders
+                    </h6>
+                    <a href="{% url 'ekartapp:account_orders' %}" class="btn btn-sm btn-outline-primary">View All</a>
+                </div>
+                
+                {% if recent_orders %}
+                <div class="table-responsive">
+                    <table class="table table-borderless">
+                        <thead>
+                            <tr>
+                                <th>Order #</th>
+                                <th>Date</th>
+                                <th>Total</th>
+                                <th>Status</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for order in recent_orders %}
+                            <tr>
+                                <td class="fw-bold">#{{ order.order_number }}</td>
+                                <td>{{ order.created_at|date:"M d, Y" }}</td>
+                                <td>${{ order.total_amount|floatformat:2 }}</td>
+                                <td>
+                                    <span class="badge {% if order.status == 'pending' %}bg-warning{% elif order.status == 'processing' %}bg-info{% elif order.status == 'shipped' %}bg-primary{% elif order.status == 'delivered' %}bg-success{% else %}bg-secondary{% endif %}">
+                                        {{ order.get_status_display }}
+                                    </span>
+                                </td>
+                                <td>
+                                    <a href="{% url 'ekartapp:order_detail' order.id %}" class="btn btn-xs btn-outline-primary">
+                                        View
+                                    </a>
+                                </td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+                {% else %}
+                <p class="text-muted text-center py-4">No orders yet. <a href="{% url 'ekartapp:product_list' %}">Start shopping</a></p>
+                {% endif %}
+            </div>
+            {% endif %}
+        </div>
+    </div>
+</div>
+{% endblock %}

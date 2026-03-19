@@ -1,0 +1,194 @@
+{% extends 'ekartapp/base.html' %}
+{% load static %}
+
+{% block title %}Contact Us - Sundar Store{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+    <h1 class="mb-5 text-center fw-bold" style="color: #1e3c72;">Contact Sundar Store</h1>
+    
+    <div class="row g-5">
+        <!-- Contact Information Cards -->
+        <div class="col-lg-4">
+            <!-- Phone -->
+            <div class="p-4 shadow-sm mb-4" style="border-radius: 12px; border-top: 4px solid #1e3c72; background: #f8f9fa;">
+                <div class="d-flex align-items-center mb-3">
+                    <i class="fas fa-phone-alt" style="font-size: 28px; color: #1e3c72; margin-right: 15px;"></i>
+                    <h5 class="m-0">Call Us</h5>
+                </div>
+                <p class="text-muted mb-0">Mon-Fri: 9:00 AM - 6:00 PM IST</p>
+                <p style="color: #1e3c72; font-weight: 600; font-size: 18px;">+91-9999-SUNDAR-1</p>
+            </div>
+
+            <!-- Email -->
+            <div class="p-4 shadow-sm mb-4" style="border-radius: 12px; border-top: 4px solid #f5576c; background: #f8f9fa;">
+                <div class="d-flex align-items-center mb-3">
+                    <i class="fas fa-envelope" style="font-size: 28px; color: #f5576c; margin-right: 15px;"></i>
+                    <h5 class="m-0">Email Us</h5>
+                </div>
+                <p class="text-muted mb-0">Support Team</p>
+                <p style="color: #f5576c; font-weight: 600;">support@sundarstore.com</p>
+            </div>
+
+            <!-- Address -->
+            <div class="p-4 shadow-sm" style="border-radius: 12px; border-top: 4px solid #FFD700; background: #f8f9fa;">
+                <div class="d-flex align-items-center mb-3">
+                    <i class="fas fa-map-marker-alt" style="font-size: 28px; color: #FFD700; margin-right: 15px;"></i>
+                    <h5 class="m-0">Visit Us</h5>
+                </div>
+                <p style="color: #1e3c72; font-weight: 600;">Sundar Store Headquarters</p>
+                <p class="text-muted mb-0">
+                    Plot No. 123, Tech Park<br>
+                    Bangalore, Karnataka 560001<br>
+                    India
+                </p>
+            </div>
+        </div>
+
+        <!-- Contact Form -->
+        <div class="col-lg-8">
+            <div class="p-5 shadow-sm" style="border-radius: 12px; border: 2px solid #f0f0f0;">
+                <h4 class="mb-4 fw-bold">Get in Touch</h4>
+                <p class="text-muted mb-4">
+                    Have questions? We'd love to hear from you. Send us a message and we'll respond as soon as possible.
+                </p>
+
+                <form method="POST" action="{% url 'ekartapp:contact' %}">
+                    {% csrf_token %}
+                    
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label for="name" class="form-label fw-bold">Full Name</label>
+                            <input 
+                                type="text" 
+                                class="form-control border-2" 
+                                id="name" 
+                                name="name"
+                                placeholder="Enter your full name"
+                                required
+                                style="border-color: #e0e0e0; padding: 12px;"
+                            >
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <label for="email" class="form-label fw-bold">Email Address</label>
+                            <input 
+                                type="email" 
+                                class="form-control border-2" 
+                                id="email" 
+                                name="email"
+                                placeholder="your.email@example.com"
+                                required
+                                style="border-color: #e0e0e0; padding: 12px;"
+                            >
+                        </div>
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="subject" class="form-label fw-bold">Subject</label>
+                        <input 
+                            type="text" 
+                            class="form-control border-2" 
+                            id="subject" 
+                            name="subject"
+                            placeholder="What is this about?"
+                            required
+                            style="border-color: #e0e0e0; padding: 12px;"
+                        >
+                    </div>
+
+                    <div class="mb-4">
+                        <label for="message" class="form-label fw-bold">Message</label>
+                        <textarea 
+                            class="form-control border-2" 
+                            id="message" 
+                            name="message"
+                            rows="5"
+                            placeholder="Please describe your inquiry..."
+                            required
+                            style="border-color: #e0e0e0; padding: 12px;"
+                        ></textarea>
+                    </div>
+
+                    <button 
+                        type="submit" 
+                        class="btn btn-lg fw-bold"
+                        style="background: linear-gradient(90deg, #1e3c72 0%, #2a5298 100%); color: white; border: none; padding: 12px 40px;"
+                    >
+                        <i class="fas fa-paper-plane me-2"></i>Send Message
+                    </button>
+                    <a href="{% url 'ekartapp:home' %}" class="btn btn-lg ms-2" style="background: #f0f0f0; color: #1e3c72; border: none; padding: 12px 40px;">
+                        Cancel
+                    </a>
+                </form>
+
+                {% if messages %}
+                    <div class="mt-4">
+                        {% for message in messages %}
+                            <div class="alert alert-success alert-dismissible fade show" role="alert">
+                                {{ message }}
+                                <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                            </div>
+                        {% endfor %}
+                    </div>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+
+    <!-- FAQ Section -->
+    <div class="mt-5 pt-5 border-top">
+        <h3 class="mb-4 fw-bold" style="color: #1e3c72;">Frequently Asked Questions</h3>
+        <div class="accordion" id="faqAccordion">
+            <div class="accordion-item">
+                <h2 class="accordion-header">
+                    <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#faq1">
+                        <i class="fas fa-shipping-fast me-2" style="color: #1e3c72;"></i> What is the delivery time?
+                    </button>
+                </h2>
+                <div id="faq1" class="accordion-collapse collapse show" data-bs-parent="#faqAccordion">
+                    <div class="accordion-body">
+                        Most orders are delivered within 3-5 business days across India. Some areas may take up to 7 business days depending on location.
+                    </div>
+                </div>
+            </div>
+            <div class="accordion-item">
+                <h2 class="accordion-header">
+                    <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq2">
+                        <i class="fas fa-arrow-rotate-left me-2" style="color: #1e3c72;"></i> What is your return policy?
+                    </button>
+                </h2>
+                <div id="faq2" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                    <div class="accordion-body">
+                        We offer 30 days easy returns on most products. Simply initiate a return from your order details and we'll arrange pickup from your address.
+                    </div>
+                </div>
+            </div>
+            <div class="accordion-item">
+                <h2 class="accordion-header">
+                    <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq3">
+                        <i class="fas fa-lock me-2" style="color: #1e3c72;"></i> Is my payment secure?
+                    </button>
+                </h2>
+                <div id="faq3" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                    <div class="accordion-body">
+                        Yes! We use industry-standard SSL encryption and secure payment gateways. Your financial information is completely safe with us.
+                    </div>
+                </div>
+            </div>
+            <div class="accordion-item">
+                <h2 class="accordion-header">
+                    <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq4">
+                        <i class="fas fa-check-circle me-2" style="color: #1e3c72;"></i> Do you sell genuine products?
+                    </button>
+                </h2>
+                <div id="faq4" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                    <div class="accordion-body">
+                        Absolutely! All our products are 100% genuine. We source directly from authorized distributors and manufacturers to ensure authenticity.
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+</div>
+{% endblock %}

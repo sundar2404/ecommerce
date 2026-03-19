@@ -1,0 +1,223 @@
+{% extends "ekartapp/base.html" %}
+{% load static %}
+
+{% block title %}Shopping Cart - Nitec Audio Store{% endblock %}
+
+{% block content %}
+<div class="container">
+    <h1 class="mb-4">
+        <i class="fas fa-shopping-cart me-2"></i>Shopping Cart
+    </h1>
+    
+    {% if items %}
+    <div class="row">
+        <!-- Cart Items -->
+        <div class="col-lg-8 mb-4">
+            <div class="neomorph p-4 rounded-3">
+                <h5 class="mb-4">Cart Items ({{ items|length }})</h5>
+                
+                <div id="cart-items">
+                    {% for item in items %}
+                    <div class="cart-item neomorph-light p-3 rounded-2 mb-3" data-item-id="{{ item.id }}">
+                        <div class="row align-items-center">
+                            <!-- Image -->
+                            <div class="col-md-2 mb-3 mb-md-0">
+                                {% if item.product.images.first %}
+                                    <img src="{{ item.product.images.first.image.url }}" 
+                                         alt="{{ item.product.name }}" 
+                                         class="img-fluid rounded">
+                                {% else %}
+                                    <div class="bg-light rounded d-flex align-items-center justify-content-center" style="height: 100px;">
+                                        <i class="fas fa-image text-muted"></i>
+                                    </div>
+                                {% endif %}
+                            </div>
+                            
+                            <!-- Product Info -->
+                            <div class="col-md-4">
+                                <h6>
+                                    <a href="{% url 'ekartapp:product_detail' item.product.slug %}" class="text-decoration-none text-dark">
+                                        {{ item.product.name }}
+                                    </a>
+                                </h6>
+                                <small class="text-muted">
+                                    SKU: {{ item.product.sku }}<br>
+                                    {% if item.selected_color %}
+                                        Color: <strong>{{ item.selected_color }}</strong>
+                                    {% endif %}
+                                </small>
+                                <p class="mb-0 mt-2">
+                                    <strong>${{ item.price|floatformat:2 }}</strong>
+                                    {% if item.product.discount_percentage > 0 %}
+                                        <span class="badge bg-success">-{{ item.product.discount_percentage|floatformat:0 }}%</span>
+                                    {% endif %}
+                                </p>
+                            </div>
+                            
+                            <!-- Quantity -->
+                            <div class="col-md-3">
+                                <div class="input-group input-group-sm">
+                                    <button class="btn btn-outline-secondary decrease-qty" data-item-id="{{ item.id }}">
+                                        <i class="fas fa-minus"></i>
+                                    </button>
+                                    <input type="number" class="form-control text-center qty-input" 
+                                           value="{{ item.quantity }}" 
+                                           data-item-id="{{ item.id }}"
+                                           min="1" 
+                                           max="{{ item.product.stock_quantity }}">
+                                    <button class="btn btn-outline-secondary increase-qty" data-item-id="{{ item.id }}">
+                                        <i class="fas fa-plus"></i>
+                                    </button>
+                                </div>
+                                <small class="text-muted">{{ item.product.stock_quantity }} available</small>
+                            </div>
+                            
+                            <!-- Subtotal -->
+                            <div class="col-md-2 text-md-end mb-3 mb-md-0">
+                                <p class="mb-2">
+                                    <strong>${{ item.get_subtotal|floatformat:2 }}</strong>
+                                </p>
+                            </div>
+                            
+                            <!-- Remove -->
+                            <div class="col-md-1 text-md-end">
+                                <button class="btn btn-sm btn-danger remove-from-cart" data-item-id="{{ item.id }}">
+                                    <i class="fas fa-trash"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                    {% endfor %}
+                </div>
+            </div>
+        </div>
+        
+        <!-- Cart Summary -->
+        <div class="col-lg-4 mb-4">
+            <div class="neomorph p-4 rounded-3 sticky-top" style="top: 80px;">
+                <h5 class="mb-4">Order Summary</h5>
+                
+                <!-- Subtotal -->
+                <div class="d-flex justify-content-between mb-2">
+                    <span>Subtotal</span>
+                    <span id="subtotal">${{ subtotal|floatformat:2 }}</span>
+                </div>
+                
+                <!-- Shipping -->
+                <div class="d-flex justify-content-between mb-2">
+                    <span>Shipping</span>
+                    <span id="shipping">$10.00</span>
+                </div>
+                
+                <!-- Tax -->
+                <div class="d-flex justify-content-between mb-3">
+                    <span>Tax (10%)</span>
+                    <span id="tax">${{ tax|floatformat:2 }}</span>
+                </div>
+                
+                <!-- Discount -->
+                {% if discount_amount %}
+                <div class="d-flex justify-content-between mb-3 text-success">
+                    <span>Discount</span>
+                    <span id="discount">-${{ discount_amount|floatformat:2 }}</span>
+                </div>
+                {% endif %}
+                
+                <hr>
+                
+                <!-- Total -->
+                <div class="d-flex justify-content-between mb-4">
+                    <h6>Total</h6>
+                    <h6 class="text-primary" id="total">${{ total|floatformat:2 }}</h6>
+                </div>
+                
+                <!-- Coupon Section -->
+                <div class="mb-4">
+                    <form id="coupon-form" class="d-flex gap-2">
+                        {% csrf_token %}
+                        <input type="text" name="coupon_code" class="form-control form-control-sm neomorph-input" 
+                               placeholder="Coupon code" value="{{ coupon_code|default:'' }}">
+                        <button type="submit" class="btn btn-sm btn-outline-primary">Apply</button>
+                    </form>
+                    {% if coupon_code %}
+                    <small class="text-success mt-2 d-block">
+                        <i class="fas fa-check-circle"></i> Coupon applied: {{ coupon_code }}
+                    </small>
+                    {% endif %}
+                </div>
+                
+                <!-- Checkout Button -->
+                {% if user.is_authenticated %}
+                    <a href="{% url 'ekartapp:checkout' %}" class="btn btn-primary w-100 btn-lg neomorph-btn">
+                        <i class="fas fa-lock me-2"></i> Proceed to Checkout
+                    </a>
+                {% else %}
+                    <a href="{% url 'ekartapp:login' %}?next={% url 'ekartapp:checkout' %}" class="btn btn-primary w-100 btn-lg">
+                        <i class="fas fa-sign-in-alt me-2"></i> Login to Checkout
+                    </a>
+                {% endif %}
+                
+                <!-- Continue Shopping -->
+                <a href="{% url 'ekartapp:product_list' %}" class="btn btn-outline-secondary w-100 mt-2">
+                    <i class="fas fa-arrow-left me-2"></i> Continue Shopping
+                </a>
+            </div>
+        </div>
+    </div>
+    
+    {% else %}
+    <div class="alert alert-info">
+        <i class="fas fa-info-circle me-2"></i>
+        Your cart is empty.
+        <a href="{% url 'ekartapp:product_list' %}" class="alert-link">Continue shopping</a>
+    </div>
+    {% endif %}
+</div>
+
+{% endblock %}
+
+{% block extra_js %}
+<script>
+// Quantity controls
+document.querySelectorAll('.increase-qty').forEach(btn => {
+    btn.addEventListener('click', function() {
+        const itemId = this.dataset.itemId;
+        const input = document.querySelector(`[data-item-id="${itemId}"].qty-input`);
+        input.value = parseInt(input.value) + 1;
+        updateCart(itemId, input.value);
+    });
+});
+
+document.querySelectorAll('.decrease-qty').forEach(btn => {
+    btn.addEventListener('click', function() {
+        const itemId = this.dataset.itemId;
+        const input = document.querySelector(`[data-item-id="${itemId}"].qty-input`);
+        input.value = Math.max(parseInt(input.value) - 1, 1);
+        updateCart(itemId, input.value);
+    });
+});
+
+// Manual quantity change
+document.querySelectorAll('.qty-input').forEach(input => {
+    input.addEventListener('change', function() {
+        if (this.value > 0) {
+            updateCart(this.dataset.itemId, this.value);
+        }
+    });
+});
+
+// Remove from cart
+document.querySelectorAll('.remove-from-cart').forEach(btn => {
+    btn.addEventListener('click', function() {
+        removeFromCart(this.dataset.itemId);
+    });
+});
+
+// Apply coupon
+document.getElementById('coupon-form').addEventListener('submit', function(e) {
+    e.preventDefault();
+    const code = this.querySelector('[name="coupon_code"]').value;
+    applyCoupon(code);
+});
+</script>
+{% endblock %}
